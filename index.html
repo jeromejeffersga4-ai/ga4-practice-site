@@ -5,6 +5,14 @@
   <title>GA4 Practice Site</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5HJPV46J');</script>
+  <!-- End Google Tag Manager -->
+
   <!-- Google tag (gtag.js) - GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WLC08H9JW5"></script>
   <script>
@@ -24,6 +32,11 @@
   </style>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5HJPV46J"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
   <h1>GA4 Practice Site</h1>
   <p>This tiny website exists purely for practicing GA4 and Google Tag Manager.</p>
 
@@ -35,4 +48,47 @@
 
   <div id="about" class="section">
     <h2>Call To Action</h2>
-    <p>Click this b
+    <p>Click this button to simulate a key CTA:</p>
+    <button id="cta-download" class="btn">Download Guide</button>
+  </div>
+
+  <div class="section">
+    <h2>Contact Form</h2>
+    <form id="contact-form">
+      <label>
+        Name:
+        <input type="text" name="name" />
+      </label>
+      <label>
+        Email:
+        <input type="email" name="email" />
+      </label>
+      <button type="submit" class="btn">Submit form</button>
+    </form>
+    <p id="form-message" style="color: green; display:none;">
+      Form submitted! (Fake, just for GA practice.)
+    </p>
+  </div>
+
+  <script>
+    // Simple JS so we have interactions to track
+    const form = document.getElementById('contact-form');
+    const message = document.getElementById('form-message');
+    const cta = document.getElementById('cta-download');
+
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (message) message.style.display = 'block';
+        console.log('Form submitted (fake).');
+      });
+    }
+
+    if (cta) {
+      cta.addEventListener('click', function() {
+        console.log('CTA clicked.');
+      });
+    }
+  </script>
+</body>
+</html>
